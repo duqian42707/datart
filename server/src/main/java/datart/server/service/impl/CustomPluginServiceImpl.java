@@ -36,10 +36,7 @@ import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
 import java.net.URL;
-import java.util.Collections;
-import java.util.Enumeration;
-import java.util.Objects;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Service
@@ -60,7 +57,8 @@ public class CustomPluginServiceImpl implements CustomPluginService {
         }
         return names
                 .stream()
+                .sorted()
                 .map(name -> FileUtils.concatPath(CUSTOM_JS_PATH, name))
-                .collect(Collectors.toSet());
+                .collect(Collectors.toCollection(LinkedHashSet::new));
     }
 }
